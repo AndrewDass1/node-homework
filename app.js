@@ -7,10 +7,16 @@ const userRouter = require("./routes/userRoutes");
 const { notFound } = require("./middleware/not-found");
 const { errorHandler } = require('./middleware/error-handler');
 
-const authMiddleware = require("./middleware/auth");
+const authMiddleware = require("./middleware/jwtMiddleware");
 const taskRouter = require("./routes/taskRoutes");
 const analyticsRouter = require("./routes/analyticsRoutes.js");
 const prisma = require("./db/prisma.js");
+const cookieParser = require("cookie-parser");
+
+app.set("trust proxy", 1);
+const helmet = require("helmet");
+const { xss } = require("express-xss-sanitizer");
+const rateLimiter = require("express-rate-limit");
 
 global.user_id = null;
 
@@ -20,6 +26,18 @@ app.use("/api", timeRouter);
 app.use("/api/users", userRouter);
 app.use("/api/tasks", authMiddleware, taskRouter);
 app.use("/api/analytics", authMiddleware, analyticsRouter);
+app.use(cookieParser());
+
+app.use(
+  rateLimiter({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 100, // limit each IP to 100 requests per windowMs
+  }),
+);
+
+app.use(helmet());
+
+app.use(xss());
 
 app.get("/", (req, res) => {
     res.send("Hello, World!");
