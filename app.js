@@ -27,11 +27,11 @@ app.use(
 
 app.use(express.json());
 
+app.use(cookieParser());
 app.use("/api", timeRouter);
 app.use("/api/users", userRouter);
 app.use("/api/tasks", authMiddleware, taskRouter);
 app.use("/api/analytics", authMiddleware, analyticsRouter);
-app.use(cookieParser());
 
 app.use(helmet());
 
