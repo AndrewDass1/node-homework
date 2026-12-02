@@ -92,7 +92,7 @@ async function register(req, res, next){
             user: newUser,
             welcomeTasks,
             transactionStatus: "success",
-            csrfToken :setJwtCookie,
+            csrfToken: setJwtCookie(req, res, user),
         };
 
         }
@@ -148,7 +148,7 @@ async function logon(req, res){
         res.status(200).json({
             name: user.name,
             email: user.email,
-            csrfToken :setJwtCookie,
+            csrfToken: setJwtCookie(req, res, user),
         })
     }
     else {
