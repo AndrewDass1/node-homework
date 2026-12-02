@@ -26,16 +26,17 @@ app.use(
 );
 
 app.use(express.json());
-
 app.use(cookieParser());
+
+app.use(helmet());
+app.use(xss());
+
 app.use("/api", timeRouter);
 app.use("/api/users", userRouter);
 app.use("/api/tasks", authMiddleware, taskRouter);
 app.use("/api/analytics", authMiddleware, analyticsRouter);
 
-app.use(helmet());
 
-app.use(xss());
 
 app.get("/", (req, res) => {
     res.send("Hello, World!");
