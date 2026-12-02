@@ -21,7 +21,7 @@ async function create(req, res){
 
   const task = await prisma.task.create({
       data: { ...value,
-        userId: req.user,
+        userId: req.user.id,
       },
       select: { title: true, isCompleted: true, userId: true, id: true, priority: true }
   });
@@ -34,7 +34,7 @@ async function index(req, res){
   const limit = parseInt(req.query.limit) || 10;
   const skip = (page - 1) * limit;
 
-  const whereClause = { userId: req.user };
+  const whereClause = { userId: req.user.id };
 
   if (req.query.find) {
     whereClause.title = {
@@ -91,7 +91,7 @@ async function show(req, res){
     where: {
         id_userId: {
           id: taskId,
-          userId: req.user
+          userId: req.user.id
         }
       },
       include: {
@@ -122,7 +122,7 @@ async function update(req, res, next){
       where: {
         id_userId: {
           id: parseInt(req.params.id, 10),
-          userId: req.user
+          userId: req.user.id
         }
       },
       select: { title: true, isCompleted: true, id: true, priority: true }
@@ -154,7 +154,7 @@ async function deleteTask(req, res, next){
         where: {
         id_userId: {
           id: taskId,
-          userId: req.user
+          userId: req.user.id
           }
         },
         select: { id: true, userId: true}
@@ -195,7 +195,7 @@ exports.bulkCreate = async (req, res, next) => {
       title: value.title,
       isCompleted: value.isCompleted || false,
       priority: value.priority || 'medium',
-      userId: req.user
+      userId: req.user.id
     });
   }
 
