@@ -5,7 +5,7 @@
   "main": "app.js",
   "type": "commonjs",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "NODE_ENV=test jest --testPathPatterns=test/ --verbose --maxWorkers=1 --detectOpenHandles",
     "tdd": "bash ./tdd.sh",
     "start": "node app.js",
     "week3": "nodemon ./week-3-middleware/app",
@@ -37,7 +37,7 @@
     "csv-parser": "^3.2.0",
     "eslint": "^9.24.0",
     "globals": "^16.0.0",
-    "jest": "^30.0.4",
+    "jest": "^30.5.2",
     "node-mocks-http": "^1.17.2",
     "nodemon": "^3.1.10",
     "pg": "^8.23.1",
