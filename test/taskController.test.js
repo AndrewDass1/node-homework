@@ -17,3 +17,22 @@ let user2 = null;
 let saveRes = null;
 let saveData = null;
 let saveTaskId = null;
+
+describe("testing task creation", () => {
+    it("14. cant create a task without a user id", async () => {
+        const req = httpMocks.createRequest({
+        method: "POST",
+        body: { title: "first task" },
+        });
+        saveRes = httpMocks.createResponse({eventEmitter: EventEmitter});
+        try {
+        await waitForRouteHandlerCompletion(create,req, saveRes);
+        } catch (e) {
+        expect.assertions(1);
+        expect(e.name).toBe("TypeError");
+        }
+    });
+    it("15. You can't create a task with a bogus user id.", () => {
+        
+    });
+});

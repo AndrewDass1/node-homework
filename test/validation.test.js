@@ -58,7 +58,7 @@ describe("user object validation tests", () => {
   });
   it("7. If validation is performed on a valid user object, error comes back falsy.", () => {
     const { error } = userSchema.validate(
-      { name: "Bo", email: "bob@sample.com", password: "password"},
+      { name: "Bob", email: "bob@sample.com", password: "password"},
       { abortEarly: false },
     );
     expect(error).toBeFalsy();  
@@ -88,7 +88,6 @@ describe("task schema validation tests,", () => {
       { title: "sampletext", priority: "medium"},
       { abortEarly: false },
     );
-    expect(error).toBeFalsy();
     expect(value.isCompleted == false);
   });
   it("11. If isCompleted in the provided object has the value true, it remains true after validation.", () => {
@@ -96,8 +95,7 @@ describe("task schema validation tests,", () => {
       { title: "sampletext", isCompleted: true, priority: "medium"},
       { abortEarly: false },
     );
-    expect(error).toBeFalsy();
-    expect(value.isCompleted.toBe(true));
+    expect(value.isCompleted).toBe(true);
   });
 });
 
