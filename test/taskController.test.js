@@ -20,6 +20,16 @@ let saveRes = null;
 let saveData = null;
 let saveTaskId = null;
 
+beforeAll(async () => {
+  // clear database
+  await prisma.task.deleteMany(); // delete all tasks
+  await prisma.user.deleteMany(); // delete all users
+  user1 = await prisma.user.create({data: { name: "Bob",
+    email: "bob@sample.com", hashedPassword: "nonsense"}});
+  user2 = await prisma.user.create({data: { name: "Alice",
+    email: "alice@sample.com", hashedPassword: "nonsense"}});
+});
+
 function create(req, res) {
     describe("testing task creation", () => {
         it("14. cant create a task without a user id", async () => {
@@ -86,8 +96,7 @@ function create(req, res) {
 
             expect(saveData.isCompleted).toBe(false);
         })
-      })
-     it("19. ", async () => {
+      it("19. ", async () => {
         const req = httpMocks.createRequest({
             method: "POST",
             body: { title: "first task" },
@@ -98,6 +107,7 @@ function create(req, res) {
             await waitForRouteHandlerCompletion(create, req, saveRes);
             saveTaskId = saveRes._getJSONData().id;
      })
+    })
      describe("test getting created tasks", () => {
         it("20. You can't get a list of tasks without a user id", async () => {
             const req = httpMocks.createRequest({
@@ -161,7 +171,7 @@ function create(req, res) {
             expect(saveData.tasks[0].statusCode).toBe(404);
         })
      })
-     describe("testing the update and delete of tasks", async () => {
+     describe("update/delete tasks", async () => {
         it("28. User1 can set the task corresponding to saveTaskId to isCompleted: true", async () => {
             const req = httpMocks.createRequest({
                 method: "POST",
@@ -234,3 +244,7 @@ function create(req, res) {
         })
      })
 };
+
+afterAll(async () => {
+  await prisma.$disconnect();
+});
