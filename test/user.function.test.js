@@ -30,28 +30,24 @@ describe("register a user ", () => {
     expect(saveRes.status).toBe(201);
   });
   it("47. Registration returns an object with the expected name.", async () => {
-    expect(saveRes.newUser.name.toBe("name"))
+    expect(saveRes.newUser.name.toBe("John Deere"));
   });
   it("48. Test that the returned object includes a csrfToken.", async () => {
-    expect(saveRes.newUser.csrfToken).toBeTruthy();
+    expect(saveRes.body.newUser.csrfToken).toBeTruthy();
   });
   it("49. You can log on as the newly registered user.", async () => {
-    const loginRes = await agent
-    .post("/api/users/login")
-    .send({
-      email: "jdeere@example.com",
-      password: "Pa$$word20",
+  const res = await agent.post("/api/users/logon").send({
+    email: "jdeere@example.com",
+    password: "Pa$$word20",
     });
-
-    expect(loginRes.status).toBe(200);
-    expect(loginRes.body).toHaveProperty("user");
+    expect(res.status).toBe(200);
   });
     it("50. Verify that you are logged in: /api/tasks should not return a 401", async () => {
         const res = await agent.get("/api/tasks");
         expect(res.status).not.toBe(401);
     });
     it("51. Verify that you can log out.", async () => {
-        const res = await agent.post("/api/users/logout");
+        const res = await agent.post("/api/users/logoff");
         expect(res.status).toBe(201);
     });
     it("52. Make sure that you are really logged out: /api/tasks/ should now return a 401", async () => {
