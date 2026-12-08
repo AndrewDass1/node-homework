@@ -5,6 +5,7 @@ const prisma = require("../db/prisma");
 let agent;
 let saveRes;
 const { app, server } = require("../app");
+let csrfToken;
 
 beforeAll(async () => {
   // clear database
@@ -40,15 +41,20 @@ describe("register a user ", () => {
     email: "jdeere@example.com",
     password: "Pa$$word20",
     });
+
+    csrfToken = res.body.csrfToken;
     expect(res.status).toBe(200);
   });
     it("50. Verify that you are logged in: /api/tasks should not return a 401", async () => {
-        const res = await agent.get("/api/tasks");
-        expect(res.status).not.toBe(401);
+      const res = await agent.get("/api/tasks");
+      expect(res.status).not.toBe(401);
     });
     it("51. Verify that you can log out.", async () => {
-        const res = await agent.post("/api/users/logoff");
-        expect(res.status).toBe(200);
+      const res = await agent
+        .post("/api/users/logoff")
+        .set("X-CSRF-TOKEN", csrfToken);
+
+      expect(res.status).toBe(200);
     });
     it("52. Make sure that you are really logged out: /api/tasks/ should now return a 401", async () => {
         const res = await agent.get("/api/tasks/");
