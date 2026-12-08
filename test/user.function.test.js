@@ -30,10 +30,10 @@ describe("register a user ", () => {
     expect(saveRes.status).toBe(201);
   });
   it("47. Registration returns an object with the expected name.", async () => {
-    expect(saveRes.newUser.name.toBe("John Deere"));
+    expect(saveRes.body.user.name.toBe("John Deere"));
   });
   it("48. Test that the returned object includes a csrfToken.", async () => {
-    expect(saveRes.body.newUser.csrfToken).toBeTruthy();
+    expect(saveRes.body.user.csrfToken).toBeTruthy();
   });
   it("49. You can log on as the newly registered user.", async () => {
   const res = await agent.post("/api/users/logon").send({
@@ -48,7 +48,7 @@ describe("register a user ", () => {
     });
     it("51. Verify that you can log out.", async () => {
         const res = await agent.post("/api/users/logoff");
-        expect(res.status).toBe(201);
+        expect(res.status).toBe(200);
     });
     it("52. Make sure that you are really logged out: /api/tasks/ should now return a 401", async () => {
         const res = await agent.get("/api/tasks/");
