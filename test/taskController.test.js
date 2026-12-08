@@ -107,7 +107,7 @@ describe("testing task creation", () => {
         await waitForRouteHandlerCompletion(create, req, saveRes);
         saveData = saveRes._getJSONData();
         saveTaskId = saveData.id;
-        expect(saveData).not.toHaveProperty("userId");
+        expect(saveData.userId).toBe(user1.id);
     })
 })
     
@@ -160,21 +160,35 @@ describe("test getting created tasks", () => {
 
             expect(res.statusCode).toBe(404);
         });
-        it("26. You can retrieve the created task using show(). ", async () => {
+    it("26. You can retrieve the created task using show().", async () => {
         const req = httpMocks.createRequest({
-            method: "POST",
-            body: { title: "first task" },
-            });
-            saveRes = httpMocks.createResponse({eventEmitter: EventEmitter});
-            req.params = { id: saveTaskId.toString() };
+            method: "GET",
+            user: user1,
+            params: { id: saveTaskId.toString() },
+        });
+        const res = httpMocks.createResponse({ eventEmitter: EventEmitter });
 
-            await waitForRouteHandlerCompletion(show, req, saveRes);
-            expect(saveRes.statusCode).toBe(201);
-        })
-        it("27. User2 can't retrieve this task entry. You should get a 404.", async () => {
-            saveData = saveRes._getJSONData();
-            expect(saveData.tasks[0].statusCode).toBe(404);
-        })
+        await waitForRouteHandlerCompletion(show, req, res);
+        saveData = res._getJSONData();
+
+        expect({ status: res.statusCode, id: saveData.id }).toEqual({
+            status: 200,
+            id: saveTaskId,
+        });
+    });
+
+    it("27. User2 cannot retrieve user1's task.", async () => {
+        const req = httpMocks.createRequest({
+            method: "GET",
+            user: user2,
+            params: { id: saveTaskId.toString() },
+        });
+        const res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+
+        await waitForRouteHandlerCompletion(show, req, res);
+
+        expect(res.statusCode).toBe(404);
+        });
      })
      
 describe("update/delete tasks", async () => {
@@ -203,9 +217,13 @@ describe("update/delete tasks", async () => {
 
             await waitForRouteHandlerCompletion(update, req, res);
 
-            expect(res.statusCode).toBe(404);
-            const task = await prisma.task.findUnique({where: {id: saveTaskId}});
-            expect(task.isCompleted).toBe(true);
+            expect({
+                status: res.statusCode,
+                isCompleted: (
+                await prisma.task.findUnique({ where: { id: saveTaskId } })
+                )?.isCompleted,
+            }).toEqual({ status: 404, isCompleted: true });
+            });
         })
     it("30. User2 can't delete this task.", async () => {
         const req = httpMocks.createRequest({
@@ -218,9 +236,11 @@ describe("update/delete tasks", async () => {
             await waitForRouteHandlerCompletion(deleteTask, req, res);
             
             expect({
-                status: res.statusCode,
-                taskStillExists: task !== null,
+            status: res.statusCode,
+            taskStillExists:
+                (await prisma.task.findUnique({ where: { id: saveTaskId } })) !== null,
             }).toEqual({ status: 404, taskStillExists: true });
+
         })
         it("31. User1 can delete this task.", async () => {
             const req = httpMocks.createRequest({
@@ -233,8 +253,9 @@ describe("update/delete tasks", async () => {
             await waitForRouteHandlerCompletion(deleteTask, req, res);
 
             expect({
-                status: res.statusCode,
-                taskStillExists: task !== null,
+            status: res.statusCode,
+            taskStillExists:
+                (await prisma.task.findUnique({ where: { id: saveTaskId } })) !== null,
             }).toEqual({ status: 200, taskStillExists: false });
         });
         it("32. Retrieving user1's tasks now returns a 404.", async () => {

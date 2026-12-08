@@ -30,10 +30,10 @@ describe("register a user ", () => {
     expect(saveRes.status).toBe(201);
   });
   it("47. Registration returns an object with the expected name.", async () => {
-    expect(saveRes.body.user.name.toBe("John Deere"));
+    expect(saveRes.body.user.name).toBe("John Deere");
   });
   it("48. Test that the returned object includes a csrfToken.", async () => {
-    expect(saveRes.body.user.csrfToken).toBeTruthy();
+    expect(saveRes.body.csrfToken).toBeTruthy();
   });
   it("49. You can log on as the newly registered user.", async () => {
   const res = await agent.post("/api/users/logon").send({
