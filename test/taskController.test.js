@@ -71,40 +71,14 @@ describe("testing task creation", () => {
         expect(saveRes.statusCode).toBe(201);
     })
     it("17. ", async () => {
-        const req = httpMocks.createRequest({
-        method: "POST",
-        body: { title: "first task" },
-        });
-        saveRes = httpMocks.createResponse({eventEmitter: EventEmitter});
-        req.user = { id: user1.id }
-
-        await waitForRouteHandlerCompletion(create, req, saveRes);
         saveData = saveRes._getJSONData();
-
         expect(saveData.title).toBe("first task");
     })
     it("18. ", async () => {
-        const req = httpMocks.createRequest({
-            method: "POST",
-            body: { title: "first task" },
-        });
-        saveRes = httpMocks.createResponse({eventEmitter: EventEmitter});
-        req.user = { id: user1.id }
-
-        await waitForRouteHandlerCompletion(create, req, saveRes);
         saveData = saveRes._getJSONData();
-
         expect(saveData.isCompleted).toBe(false);
     })
     it("19. ", async () => {
-        const req = httpMocks.createRequest({
-            method: "POST",
-            body: { title: "first task" },
-        });
-        saveRes = httpMocks.createResponse({eventEmitter: EventEmitter});
-        req.user = { id: user1.id }
-
-        await waitForRouteHandlerCompletion(create, req, saveRes);
         saveData = saveRes._getJSONData();
         saveTaskId = saveData.id;
         expect(saveData).not.toHaveProperty("userId");
@@ -224,7 +198,6 @@ describe("update/delete tasks", async () => {
                 )?.isCompleted,
             }).toEqual({ status: 404, isCompleted: true });
             });
-        })
     it("30. User2 can't delete this task.", async () => {
         const req = httpMocks.createRequest({
             method: "DELETE",
@@ -270,8 +243,9 @@ describe("update/delete tasks", async () => {
 
         expect(res.statusCode).toBe(404);
         });
-     });
+});
 
+    
 afterAll(async () => {
   await prisma.$disconnect();
 });
