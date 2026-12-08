@@ -23,7 +23,7 @@ async function create(req, res){
       data: { ...value,
         userId: req.user.id,
       },
-      select: { title: true, isCompleted: true, userId: true, id: true, priority: true }
+      select: { title: true, isCompleted: true, id: true, priority: true }
   });
 
   return res.status(201).json(task)
@@ -73,6 +73,12 @@ async function index(req, res){
     hasNext: page * limit < totalTasks,
     hasPrev: page > 1
   };
+
+  if (tasks.length === 0) {
+    return res.status(404).json({
+      message: "No tasks found",
+    });
+  }
   
   return res.status(200).json({tasks, pagination});
   
