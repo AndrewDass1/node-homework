@@ -107,7 +107,7 @@ describe("testing task creation", () => {
         await waitForRouteHandlerCompletion(create, req, saveRes);
         saveData = saveRes._getJSONData();
         saveTaskId = saveData.id;
-        expect(saveData.userId).toBe(user1.id);
+        expect(saveData).not.toHaveProperty("userId");
     })
 })
     
@@ -147,7 +147,7 @@ describe("test getting created tasks", () => {
     });
         it("24. The first array object does not contain a userId.", async () => {
             saveData = saveRes._getJSONData();
-            expect(saveData.tasks[0].userId).toBe(null);
+            expect(saveData.tasks[0]).not.toHaveProperty("userId");
     });
         it("25. If you get the list of tasks using the userId from user2, you'll get a 404.", async () => {
             const req = httpMocks.createRequest({
@@ -156,7 +156,7 @@ describe("test getting created tasks", () => {
             });
             const res = httpMocks.createResponse({ eventEmitter: EventEmitter });
 
-            await index(req, res);
+            await waitForRouteHandlerCompletion(index, req, res);
 
             expect(res.statusCode).toBe(404);
         });
