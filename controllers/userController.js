@@ -3,6 +3,7 @@ const crypto = require("crypto");
 const util = require("util");
 const scrypt = util.promisify(crypto.scrypt);
 const Joi = require("joi");
+const { StatusCodes } = require("http-status-codes");
 
 const prisma = require("../db/prisma.js");
 
