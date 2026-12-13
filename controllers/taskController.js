@@ -222,4 +222,4 @@ exports.bulkCreate = async (req, res, next) => {
   }
 };
 
-module.exports = {create, index, show, update, deleteTask};
+module.exports = {create, bulkCreate: exports.bulkCreate, index, show, update, deleteTask};
