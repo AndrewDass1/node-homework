@@ -57,12 +57,6 @@ app.post("/testpost", (req, res) => {
     });
 });
 
-// app.use((req, res) => {
-//   res.status(404).json({
-//     message: `No route found for ${req.method} ${req.path}`,
-//   });
-// });
-
 app.use(notFound);
 app.use(errorHandler);
 
