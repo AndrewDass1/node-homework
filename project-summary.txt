@@ -1,2 +1,23 @@
 My application on render can be accessed through this link down below:
 https://node-homework-n8w6.onrender.com/
+
+Additional features:
+- Pagination/filtering and bulk-create in taskController.js
+- Whole analytics/search module in analyticsController.js and analyticsRoutes.js
+
+What Pagination and filtering means in taskController.js:
+- The pagination is added code not for the user to interact with, but it does some calculations in order to accept a certain amount of requests in a certain time frame. There is a limit of a maximum of 50 requests a user can perform in 15 minutes.
+- Filtering: In the taskController.js file, there is code to filter certain attributes from the data that the user inputted. If there is an error, then taskController.js can redirect the user to an error page, depending on, what error they made and the file has some hard-coded errors to output a certain error such as a 400 or 404 error. Successful responses are 200.
+
+The link above can also accessible through the other routes specified in quotations or "", which are coded in the app.use() statements within the app.js file. In the app.js file has code:
+
+app.use("/api", timeRouter);
+app.use("/api/users", userRouter);
+app.use("/api/tasks", authMiddleware, taskRouter);
+app.use("/api/analytics", authMiddleware, analyticsRouter);
+
+Once again the links within "", show the additional links that can be accessed online, for example:
+https://node-homework-n8w6.onrender.com/api
+https://node-homework-n8w6.onrender.com/api/users
+https://node-homework-n8w6.onrender.com/api/tasks
+https://node-homework-n8w6.onrender.com/api/analytics
